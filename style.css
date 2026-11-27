@@ -265,6 +265,8 @@ button:disabled {
     }
 }
 
+
+
 /* PLAYER FLUTUANTE DE MÚSICA */
 
 .player-musica {
@@ -273,21 +275,169 @@ button:disabled {
     bottom: 18px;
     z-index: 100;
 
-    background: #ead5ff;
+    width: min(320px, calc(100vw - 32px));
+
+    background: linear-gradient(145deg, #fffaff, #f5e8fc);
     color: #76508c;
 
-    border: 2px solid #fff0ff;
-    border-radius: 25px;
+    border: 1px solid #e5c9f0;
+    border-radius: 22px;
 
-    padding: 11px 16px;
-    font-size: 14px;
+    padding: 15px 17px;
 
-    box-shadow: 0 4px 15px #160b2450;
+    box-shadow:
+        0 8px 25px #160b2435,
+        0 2px 8px #a77acb20;
+
+    transition: box-shadow 0.2s ease;
 }
 
-.player-musica:active {
-    transform: scale(0.94);
+/* NOME DA MÚSICA */
+
+#nome-musica {
+    color: #9565b6;
+    font-size: 16px;
+    font-weight: bold;
+    margin: 0;
+    text-align: center;
 }
+
+/* NOME DO ARTISTA */
+
+#artista-musica {
+    color: #b18bc5;
+    font-size: 12px;
+    margin: 3px 0 12px;
+    text-align: center;
+}
+
+/* CONTROLES */
+
+.controles-musica {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+}
+
+/* BOTÕES DO PLAYER */
+
+.player-musica button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #ead5f5;
+    color: #9565b6;
+
+    width: 38px;
+    height: 38px;
+
+    padding: 0;
+    font-size: 17px;
+
+    box-shadow: 0 3px 7px #76508c20;
+
+    transition:
+        transform 0.2s,
+        background 0.2s;
+}
+
+/* BOTÃO PRINCIPAL */
+
+#controle-musica {
+    width: 48px;
+    height: 48px;
+
+    background: #a77acb;
+    color: white;
+
+    font-size: 21px;
+}
+
+.player-musica button:active {
+    transform: scale(0.91);
+}
+
+@media (hover: hover) {
+    .player-musica button:hover {
+        background: #d8b8eb;
+    }
+
+    #controle-musica:hover {
+        background: #9565b6;
+    }
+}
+
+/* BARRA DE PROGRESSO */
+
+#progresso-musica {
+    display: block;
+
+    width: 100%;
+    height: 6px;
+
+    margin: 15px 0 7px;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    background: #e3cdeF;
+    border-radius: 10px;
+
+    cursor: pointer;
+    outline: none;
+}
+
+/* BOLINHA DA BARRA */
+
+#progresso-musica::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 14px;
+    height: 14px;
+
+    border-radius: 50%;
+    background: #a77acb;
+
+    border: 2px solid #fffaff;
+    box-shadow: 0 1px 5px #76508c50;
+}
+
+#progresso-musica::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+
+    border-radius: 50%;
+    background: #a77acb;
+
+    border: 2px solid #fffaff;
+    box-shadow: 0 1px 5px #76508c50;
+}
+
+/* TEMPO DA MÚSICA */
+
+#tempo-musica {
+    color: #a58bb4;
+    font-size: 11px;
+    margin: 0;
+    text-align: center;
+}
+
+/* PLAYER EM TELAS PEQUENAS */
+
+@media (max-width: 380px) {
+    .player-musica {
+        right: 12px;
+        bottom: 12px;
+        width: calc(100vw - 24px);
+    }
+}
+
 
 
 /* TELA DE BLOQUEIO */
@@ -670,4 +820,261 @@ button:disabled {
     border-radius: 12px;
     padding: 12px;
     color: #a45e8c;
+}
+
+/* CORRECAO VISUAL DO PLAYER */
+
+.player-musica {
+    width: min(320px, calc(100vw - 32px)) !important;
+    background: linear-gradient(145deg, #fffaff, #f5e8fc) !important;
+    border: 1px solid #e5c9f0 !important;
+    border-radius: 22px !important;
+    padding: 15px 17px !important;
+    box-shadow: 0 8px 25px #160b2435 !important;
+}
+
+#nome-musica {
+    color: #9565b6 !important;
+    font-size: 16px !important;
+    font-weight: bold !important;
+    margin: 0 !important;
+}
+
+#artista-musica {
+    color: #b18bc5 !important;
+    font-size: 12px !important;
+    margin: 3px 0 12px !important;
+}
+
+.player-musica .controles-musica {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 13px !important;
+}
+
+.player-musica button {
+    width: 38px !important;
+    height: 38px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    background: #ead5f5 !important;
+    color: #9565b6 !important;
+    font-size: 17px !important;
+    box-shadow: 0 3px 7px #76508c20 !important;
+}
+
+.player-musica #controle-musica {
+    width: 48px !important;
+    height: 48px !important;
+    background: #a77acb !important;
+    color: white !important;
+    font-size: 21px !important;
+}
+
+/* BARRA */
+
+#progresso-musica {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    display: block !important;
+    width: 100% !important;
+    height: 6px !important;
+    margin: 15px 0 7px !important;
+    background: #e3cdef !important;
+    border: none !important;
+    border-radius: 10px !important;
+}
+
+/* TRILHO NO ANDROID */
+
+#progresso-musica::-webkit-slider-runnable-track {
+    height: 6px;
+    background: #e3cdef;
+    border-radius: 10px;
+}
+
+/* BOLINHA NO ANDROID */
+
+#progresso-musica::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    margin-top: -5px;
+    border-radius: 50%;
+    background: #a77acb;
+    border: 2px solid #fffaff;
+}
+
+/* FIREFOX */
+
+#progresso-musica::-moz-range-track {
+    height: 6px;
+    background: #e3cdef;
+    border-radius: 10px;
+}
+
+#progresso-musica::-moz-range-thumb {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #a77acb;
+    border: 2px solid #fffaff;
+}
+
+#tempo-musica {
+    color: #a58bb4 !important;
+    font-size: 11px !important;
+    margin: 0 !important;
+}
+
+
+
+/* MINI PLAYER COM PAINEL EXPANSIVEL */
+
+.player-musica {
+    position: fixed !important;
+    right: 14px !important;
+    bottom: 14px !important;
+    z-index: 100 !important;
+
+    width: min(245px, calc(100vw - 28px)) !important;
+
+    padding: 10px 12px !important;
+    border-radius: 20px !important;
+
+    background: #fffaff !important;
+    border: 1px solid #e5c9f0 !important;
+
+    box-shadow: 0 5px 18px #160b2440 !important;
+}
+
+.mini-player {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.player-musica .info-musica {
+    flex: 1;
+    min-width: 0;
+}
+
+#nome-musica {
+    margin: 0 !important;
+    color: #9565b6 !important;
+    font-size: 13px !important;
+    font-weight: bold !important;
+    text-align: left !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#artista-musica {
+    margin: 2px 0 0 !important;
+    color: #b18bc5 !important;
+    font-size: 11px !important;
+    text-align: left !important;
+}
+
+.player-musica button {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    flex-shrink: 0;
+    width: 32px !important;
+    height: 32px !important;
+    padding: 0 !important;
+
+    border: none !important;
+    border-radius: 50% !important;
+
+    background: #ead5f5 !important;
+    color: #9565b6 !important;
+    font-size: 17px !important;
+    box-shadow: none !important;
+}
+
+.player-musica #controle-musica {
+    width: 38px !important;
+    height: 38px !important;
+    background: #a77acb !important;
+    color: white !important;
+    font-size: 18px !important;
+}
+
+.player-musica #menu-musica {
+    font-size: 23px !important;
+}
+
+.player-musica button:active {
+    transform: scale(0.92);
+}
+
+.painel-musica {
+    padding-top: 10px;
+}
+
+#painel-musica[hidden] {
+    display: none !important;
+}
+
+.player-musica .controles-musica {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+}
+
+#progresso-musica {
+    display: block !important;
+    width: 100% !important;
+    height: 6px !important;
+    margin: 12px 0 5px !important;
+
+    appearance: none !important;
+    -webkit-appearance: none !important;
+
+    background: #e3cdef !important;
+    border: none !important;
+    border-radius: 10px !important;
+}
+
+#progresso-musica::-webkit-slider-runnable-track {
+    height: 6px;
+    background: #e3cdef;
+    border-radius: 10px;
+}
+
+#progresso-musica::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    margin-top: -4px;
+    border-radius: 50%;
+    background: #a77acb;
+    border: 2px solid #fffaff;
+}
+
+#progresso-musica::-moz-range-track {
+    height: 6px;
+    background: #e3cdef;
+    border-radius: 10px;
+}
+
+#progresso-musica::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #a77acb;
+    border: 2px solid #fffaff;
+}
+
+#tempo-musica {
+    color: #a58bb4 !important;
+    font-size: 10px !important;
+    margin: 0 !important;
 }

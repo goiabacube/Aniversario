@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Um presente para você ♡</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=4">
 </head>
 
 <body>
@@ -353,19 +353,44 @@
 
     </nav>
 
-    <!-- PLAYER DE MÚSICA -->
-    <audio id="musica" loop preload="metadata">
-        <source
-            src="musica/trilha.opus"
-            type="audio/ogg; codecs=opus"
-        >
-    </audio>
+    <!-- MINI PLAYER DE MÚSICA -->
 
-    <button id="controle-musica" class="player-musica">
-        ♫ Tocar música
-    </button>
+<div class="player-musica">
 
-    <script src="script.js"></script>
+    <audio id="musica" preload="metadata"></audio>
+
+    <div class="mini-player">
+
+        <button id="controle-musica" type="button" aria-label="Tocar música">▶</button>
+
+        <div class="info-musica">
+            <p id="nome-musica">No One Noticed</p>
+            <p id="artista-musica">The Marías</p>
+        </div>
+
+        <button id="menu-musica" type="button"
+            aria-label="Abrir controles"
+            aria-expanded="false">⋮</button>
+
+    </div>
+
+    <div class="painel-musica" id="painel-musica" hidden>
+
+        <div class="controles-musica">
+            <button id="anterior-musica" type="button">⏮</button>
+            <button id="proxima-musica" type="button">⏭</button>
+        </div>
+
+        <input type="range" id="progresso-musica"
+            min="0" max="100" value="0">
+
+        <p id="tempo-musica">0:00 / 0:00</p>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
 
 </body>
 
